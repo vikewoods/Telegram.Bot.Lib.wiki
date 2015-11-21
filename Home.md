@@ -2,7 +2,7 @@
 
 The Bot API is an HTTP-based interface created for developers keen on building bots for Telegram. To learn how to create and set up a bot, please read here.
 
-#### asyn Task\<User\> GetMe();
+#### Task\<User\> GetMe();
 A simple method for testing your bot's auth token.
 
 `Requires` no parameters.
@@ -27,7 +27,7 @@ async Task GetMeTest()
 ***
 
 
-#### async Task\<List\<Update\>\> GetUpdates(int offset = 0, int limit = 100, int timeout = 0);
+#### Task\<List\<Update\>\> GetUpdates(int offset = 0, int limit = 100, int timeout = 0);
 Use this method to receive incoming updates using long polling.
 
 `Requires` parameters:
@@ -59,4 +59,31 @@ async Task GetUpdatesTest()
 "message":{"message_id":81,"from":{"id":101505912,"first_name":"Vik","last_name":"Ewoods","username":"vikewoods"},"chat":{"id":101505912,"first_name":"Vik","last_name":"Ewoods","username":"vikewoods","type":"private"},"date":1448135889,"sticker":{"width":438,"height":512,"thumb":{"file_id":"AAQCABPf1lkqAATYknzl1WgGZ0Z9AAIC","file_size":2800,"width":77,"height":90},"file_id":"BQADAgADOgADyIsGAAFRwAYXeDzUugI","file_size":51308}}}]}
 ```
 
+#### Task\<Message\> SendMessage(int chatId, string text, bool? disableWebPagePreview, int? replyToMessageId, ReplyMarkup replyMarkup);
+Use this method to send text messages. On success, the sent Message is returned.
 
+`Requires` parameters:
+1. `chatId` Unique identifier for the target chat or username of the target channel (in the format @channelusername). Can be as `int` or a `string`.
+2. `text` Text of the message to be sent.
+3. `disableWebPagePreview` Disables link previews for links in this message.
+4. `replyToMessageId` If the message is a reply, ID of the original message.
+5. `replyMarkup` Additional interface options. A JSON-serialized object for a custom reply keyboard, instructions to hide keyboard or to force a reply from the user.
+
+`Returns` The sent Message is returned.
+
+`Example` usage:
+```csharp
+async Task GetMeTest()
+{
+    var client = new TelegramBot("");
+    var getMe = await client.GetMe();
+
+    Console.WriteLine($"[ID:{getMe.Id}] {getMe.FirstName} {getMe.LastName} with username {getMe.Username}");
+}
+``` 
+`Example` response:
+```json
+{"ok":true,"result":{"id":161652985,"first_name":"visapolandinfo","username":"VisaPolandInfoBot"}}
+```
+
+***
