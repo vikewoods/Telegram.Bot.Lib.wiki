@@ -2,7 +2,7 @@
 
 The Bot API is an HTTP-based interface created for developers keen on building bots for Telegram. To learn how to create and set up a bot, please read here.
 
-### asyn Task\<User\> GetMe();
+#### asyn Task\<User\> GetMe();
 A simple method for testing your bot's auth token.
 
 `Requires` no parameters.
@@ -24,7 +24,7 @@ async Task GetMeTest()
 ***
 
 
-### GetUpdates(int offset = 0, int limit = 100, int timeout = 0);
+#### async Task\<List\<Update\>\> GetUpdates(int offset = 0, int limit = 100, int timeout = 0);
 Use this method to receive incoming updates using long polling.
 
 `Requires` parameters:
