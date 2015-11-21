@@ -32,9 +32,9 @@ Use this method to receive incoming updates using long polling.
 
 `Requires` parameters:
 
-1.  `offset` Identifier of the first update to be returned. Must be greater by one than the highest among the identifiers of previously received updates. By default, updates starting with the earliest unconfirmed update are returned. An update is considered confirmed as soon as getUpdates is called with an offset higher than its update_id.
-2.  `limit` Limits the number of updates to be retrieved. Values between 1 - 100 are accepted. Defaults to 100
-3.  `timeout` Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling
+1.  ``offset`` Identifier of the first update to be returned. Must be greater by one than the highest among the identifiers of previously received updates. By default, updates starting with the earliest unconfirmed update are returned. An update is considered confirmed as soon as getUpdates is called with an offset higher than its update_id.
+2.  ``limit`` Limits the number of updates to be retrieved. Values between 1 - 100 are accepted. Defaults to 100
+3.  ``timeout`` Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling
 
 `Returns` basic information about the bot in form of a User object.
 
@@ -67,11 +67,11 @@ Use this method to send text messages. On success, the sent Message is returned.
 
 `Requires` parameters:
 
-1.  `chatId` Unique identifier for the target chat or username of the target channel (in the format @channelusername). Can be as `int` or a `string`.
-2.  `text` Text of the message to be sent.
-3.  `disableWebPagePreview` Disables link previews for links in this message.
-4.  `replyToMessageId` If the message is a reply, ID of the original message.
-5.  `replyMarkup` Additional interface options. A JSON-serialized object for a custom reply keyboard, instructions to hide keyboard or to force a reply from the user.
+1.  ``chatId`` Unique identifier for the target chat or username of the target channel (in the format @channelusername). Can be as `int` or a `string`.
+2.  ``text`` Text of the message to be sent.
+3.  ``disableWebPagePreview`` Disables link previews for links in this message.
+4.  ``replyToMessageId`` If the message is a reply, ID of the original message.
+5.  ``replyMarkup`` Additional interface options. A JSON-serialized object for a custom reply keyboard, instructions to hide keyboard or to force a reply from the user.
 
 `Returns` The sent Message is returned.
 
