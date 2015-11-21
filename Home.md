@@ -63,22 +63,24 @@ async Task GetUpdatesTest()
 Use this method to send text messages. On success, the sent Message is returned.
 
 `Requires` parameters:
-1. `chatId` Unique identifier for the target chat or username of the target channel (in the format @channelusername). Can be as `int` or a `string`.
-2. `text` Text of the message to be sent.
-3. `disableWebPagePreview` Disables link previews for links in this message.
-4. `replyToMessageId` If the message is a reply, ID of the original message.
-5. `replyMarkup` Additional interface options. A JSON-serialized object for a custom reply keyboard, instructions to hide keyboard or to force a reply from the user.
+
+1.  `chatId` Unique identifier for the target chat or username of the target channel (in the format @channelusername). Can be as `int` or a `string`.
+2.  `text` Text of the message to be sent.
+3.  `disableWebPagePreview` Disables link previews for links in this message.
+4.  `replyToMessageId` If the message is a reply, ID of the original message.
+5.  `replyMarkup` Additional interface options. A JSON-serialized object for a custom reply keyboard, instructions to hide keyboard or to force a reply from the user.
 
 `Returns` The sent Message is returned.
 
 `Example` usage:
 ```csharp
-async Task GetMeTest()
+async Task SendMessageTest()
 {
     var client = new TelegramBot("");
     var getMe = await client.GetMe();
-
-    Console.WriteLine($"[ID:{getMe.Id}] {getMe.FirstName} {getMe.LastName} with username {getMe.Username}");
+    string text = "SendMessageTest";
+    var msg = await client.SendMessage(getUpdates[0].Message.Chat.Id, text, false, null, null);
+    Console.WriteLine(msg);
 }
 ``` 
 `Example` response:
