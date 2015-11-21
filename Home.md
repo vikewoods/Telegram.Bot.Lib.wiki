@@ -2,7 +2,7 @@
 
 The Bot API is an HTTP-based interface created for developers keen on building bots for Telegram. To learn how to create and set up a bot, please read here.
 
-## GetMe();
+## asyn Task\<User\> GetMe();
 A simple method for testing your bot's auth token.
 
 `Requires` no parameters.
