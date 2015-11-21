@@ -19,7 +19,10 @@ async Task GetMeTest()
     Console.WriteLine($"[ID:{getMe.Id}] {getMe.FirstName} {getMe.LastName} with username {getMe.Username}");
 }
 ``` 
-
+`Example` response:
+```json
+{"ok":true,"result":{"id":161652985,"first_name":"visapolandinfo","username":"VisaPolandInfoBot"}}
+```
 
 ***
 
@@ -50,7 +53,7 @@ async Task GetUpdatesTest()
     }
 }
 ``` 
-`Example response`:
+`Example` response:
 ```json
 {"ok":true,"result":[{"update_id":902990197,
 "message":{"message_id":81,"from":{"id":101505912,"first_name":"Vik","last_name":"Ewoods","username":"vikewoods"},"chat":{"id":101505912,"first_name":"Vik","last_name":"Ewoods","username":"vikewoods","type":"private"},"date":1448135889,"sticker":{"width":438,"height":512,"thumb":{"file_id":"AAQCABPf1lkqAATYknzl1WgGZ0Z9AAIC","file_size":2800,"width":77,"height":90},"file_id":"BQADAgADOgADyIsGAAFRwAYXeDzUugI","file_size":51308}}}]}
